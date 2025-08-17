@@ -1,0 +1,88 @@
+{
+  "name": {
+    "Description": "The unique identifier of the AI model.",
+    "Value": "bert-base-uncased",
+    "Security_Importance": "Essential for tracking and linking security incidents or vulnerabilities to a specific model."
+  },
+  "version": {
+    "Description": "The specific version of the AI model.",
+    "Value": "1.0.1",
+    "Security_Importance": "Critical for managing patches and knowing which version is affected by a security flaw."
+  },
+  "model_architecture": {
+    "Description": "Details about the model's structure.",
+    "Value": {
+      "type": "Transformer",
+      "size": "110M parameters",
+      "number_of_layers": 12
+    },
+    "Security_Importance": "Helps in threat modeling by identifying potential attack surfaces for attacks like model extraction or inversion."
+  },
+  "data": {
+    "Description": "Information about the datasets used for training and fine-tuning.",
+    "Value": {
+      "training_datasets": [
+        "BookCorpus",
+        "English Wikipedia"
+      ],
+      "sensitive_data_risks": "Low. Trained on publicly available, non-PII datasets. Risk of privacy leakage is minimal."
+    },
+    "Security_Importance": "Extremely High. Primary source of risks like data poisoning and privacy leakage."
+  },
+  "input_format": {
+    "Description": "The expected data format and constraints for model input.",
+    "Value": {
+      "type": "text",
+      "encoding": "UTF-8",
+      "max_length": 512
+    },
+    "Security_Importance": "Crucial for preventing prompt injection and other input manipulation attacks."
+  },
+  "output_format": {
+    "Description": "The format and constraints of the model's output.",
+    "Value": {
+      "type": "text",
+      "encoding": "UTF-8"
+    },
+    "Security_Importance": "Important for detecting and mitigating risks of harmful content generation or data exfiltration."
+  },
+  "performance_metrics": {
+    "Description": "Quantitative measurements of model performance, including security-relevant metrics.",
+    "Value": {
+      "task": "Toxicity Classification",
+      "evaluation_dataset": "Jigsaw Toxic Comments",
+      "metrics": {
+        "accuracy": 0.95,
+        "adversarial_robustness_score": 0.75,
+        "false_positive_rate_on_jailbreaks": 0.05
+      }
+    },
+    "Security_Importance": "High. Provides empirical evidence of the model's resilience to specific attacks and its propensity for harmful outputs."
+  },
+  "use_cases": {
+    "Description": "The intended and out-of-scope applications of the model.",
+    "Value": {
+      "intended_use": "General text generation for chatbots and summarization.",
+      "out_of_scope_use": "Medical or legal advice, financial trading, or generating code for production systems."
+    },
+    "Security_Importance": "High. Helps define security boundaries and prevents misuse in high-risk contexts."
+  },
+  "limitations": {
+    "Description": "Known weaknesses or constraints of the model.",
+    "Value": "Prone to factual inaccuracies (hallucinations) when asked about obscure or recent events.",
+    "Security_Importance": "High. Direct indicators of vulnerabilities that can be exploited by attackers."
+  },
+  "ethical_considerations": {
+    "Description": "Potential societal impacts, biases, and risks of misuse.",
+    "Value": "Model may exhibit biases related to gender and race due to underlying training data. Active monitoring is required.",
+    "Security_Importance": "High. Biases and misuse risks can be exploited for social engineering or discriminatory outcomes."
+  },
+  "mitigation_strategy": {
+    "Description": "Methods implemented to reduce identified risks.",
+    "Value": [
+      "Reinforcement Learning from Human Feedback (RLHF) was used to align model behavior with safety policies.",
+      "Inputs are sanitized to prevent prompt injection. Outputs are filtered for keywords related to self-harm and violence."
+    ],
+    "Security_Importance": "Critical. Documents the built-in security controls, which helps in validating and building upon them."
+  }
+}

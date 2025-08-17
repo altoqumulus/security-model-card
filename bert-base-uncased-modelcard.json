@@ -1,0 +1,92 @@
+{
+  "name": {
+    "Description": "The unique identifier of the AI model.",
+    "Value": "bert-base-uncased",
+    "Security_Importance": "Essential for tracking and linking security incidents or vulnerabilities to a specific model."
+  },
+  "version": {
+    "Description": "The specific version or iteration of the AI model.",
+    "Value": "bert-base-uncased"
+  },
+  "model_architecture": {
+    "Description": "Details about the model's structure.",
+    "Value": {
+      "type": "Transformer (Encoder-only)",
+      "layers": 12,
+      "hidden_size": 768,
+      "attention_heads": 12,
+      "parameters": "110M"
+    },
+    "Security_Importance": "Helps in threat modeling by identifying potential attack surfaces for attacks like model extraction or inversion."
+  },
+  "data": {
+    "Description": "Information about the datasets used for training and fine-tuning.",
+    "Value": {
+      "training_datasets": [
+        "BookCorpus (800M words)",
+        "English Wikipedia (2,500M words, excluding lists, tables, and headers)"
+      ],
+      "sensitive_data_risks": "Low. The model was trained on publicly available, large-scale datasets. The risk of privacy leakage is considered minimal, though no large-scale model can be considered completely free of this risk."
+    },
+    "Security_Importance": "Extremely High. Primary source of risks like data poisoning and privacy leakage."
+  },
+  "input_format": {
+    "Description": "The expected data format and constraints for model input.",
+    "Value": {
+      "type": "text",
+      "tokenization": "WordPiece tokenizer with a vocabulary size of 30,522.",
+      "casing": "uncased (all input text is converted to lowercase)",
+      "max_length": "512 tokens"
+    },
+    "Security_Importance": "Crucial for preventing prompt injection and other input manipulation attacks. The uncased nature can simplify certain input validation steps but also reduces its ability to distinguish based on capitalization."
+  },
+  "output_format": {
+    "Description": "The format and constraints of the model's output.",
+    "Value": {
+      "type": "vector embeddings",
+      "size": "768-dimensional vector",
+      "output_layer": "Last hidden state"
+    },
+    "Security_Importance": "As a base model, it does not generate text directly. However, the integrity of these embeddings is crucial for fine-tuned models. A corrupted or maliciously-induced embedding could lead to harmful downstream behavior."
+  },
+  "performance_metrics": {
+    "Description": "Quantitative measurements of model performance, including security-relevant metrics.",
+    "Value": {
+      "tasks": "Masked Language Modeling (MLM), Next Sentence Prediction (NSP)",
+      "fine_tuning_results": {
+        "SQuAD v1.1 EM": 82.78,
+        "SQuAD v1.1 F1": 89.97,
+        "SQuAD v2.0 EM": 75.04,
+        "SQuAD v2.0 F1": 78.08
+      },
+      "adversarial_robustness": "The base model is known to be susceptible to adversarial attacks on fine-tuned tasks. For example, simple spelling errors or synonym substitutions can cause a significant drop in performance."
+    },
+    "Security_Importance": "High. Provides empirical evidence of the model's resilience to specific attacks and its propensity for harmful outputs."
+  },
+  "use_cases": {
+    "Description": "The intended and out-of-scope applications of the model.",
+    "Value": {
+      "intended_use": "Fine-tuning on downstream tasks like sequence classification, token classification, and question answering. For research and development purposes.",
+      "out_of_scope_use": "Direct text generation, as the model lacks a decoder. Should not be used for high-stakes decisions without significant fine-tuning, security evaluation, and robust guardrails."
+    },
+    "Security_Importance": "High. Helps define security boundaries and prevents misuse in high-risk contexts."
+  },
+  "limitations": {
+    "Description": "Known weaknesses or constraints of the model.",
+    "Value": "Prone to factual inaccuracies (hallucinations) when fine-tuned and used for generative tasks. Its bidirectional nature and lack of a decoder makes it unsuitable for text generation. Input length is constrained to 512 tokens.",
+    "Security_Importance": "High. Direct indicators of vulnerabilities that can be exploited by attackers. Hallucinations, in particular, are a significant security risk if the model is used for information retrieval."
+  },
+  "ethical_considerations": {
+    "Description": "Potential societal impacts, biases, and risks of misuse.",
+    "Value": "The model has been shown to exhibit biases related to gender and professions due to its training data. These biases can be amplified in fine-tuned models. It can also be used for malicious purposes if fine-tuned for generating disinformation or other harmful content.",
+    "Security_Importance": "High. Biases and misuse risks can be exploited for social engineering or discriminatory outcomes, leading to reputation damage and ethical violations."
+  },
+  "mitigation_strategy": {
+    "Description": "Methods implemented to reduce identified risks.",
+    "Value": [
+      "The base model has no inherent mitigation strategies for specific downstream risks. Mitigation is the responsibility of the fine-tuner.",
+      "For fine-tuned models, mitigation strategies should include: input sanitization, output filtering, and rigorous red-teaming to uncover and address biases and vulnerabilities."
+    ],
+    "Security_Importance": "Critical. As a base model, it relies on the developer to implement security controls. The absence of built-in mitigations highlights the need for a strong security posture in the deployment environment."
+  }
+}
